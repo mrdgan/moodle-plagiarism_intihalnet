@@ -1,0 +1,37 @@
+<?php
+
+$string['pluginname'] = 'intihal.net integration';
+$string['enabled'] = 'Enable plugin';
+$string['enabled_desc'] = 'Enable automatic assignment file submission to intihal.net';
+$string['apikey'] = 'API key';
+$string['apikey_desc'] = 'X-Api-Key value used for intihal.net API calls';
+$string['submitendpoint'] = 'Submit endpoint';
+$string['submitendpoint_desc'] = 'Endpoint used to upload files to intihal.net';
+$string['resultendpointbase'] = 'Result endpoint base';
+$string['resultendpointbase_desc'] = 'Base URL used to query results. Usually ends with /api/lms/result/';
+$string['pollbatchsize'] = 'Polling batch size';
+$string['pollbatchsize_desc'] = 'Maximum number of pending records checked in one cron run';
+$string['maxattempts'] = 'Maximum polling attempts';
+$string['maxattempts_desc'] = 'Records exceeding this count are marked failed';
+$string['filetypes'] = 'Allowed file types';
+$string['filetypes_desc'] = 'Comma-separated list of file extensions allowed for submission';
+$string['reports'] = 'intihal.net reports';
+$string['viewreport'] = 'View report';
+$string['status'] = 'Status';
+$string['similarityscore'] = 'Similarity score';
+$string['submissionid'] = 'Submission ID';
+$string['filename'] = 'File name';
+$string['student'] = 'Student';
+$string['assignment'] = 'Assignment';
+$string['course'] = 'Course';
+$string['lastchecked'] = 'Last checked';
+$string['task_poll_results'] = 'Poll intihal.net results';
+$string['privacy:metadata'] = 'The intihal.net plugin stores plagiarism submission metadata.';
+$string['nostatusrecords'] = 'No intihal.net records found.';
+$string['queued'] = 'Queued';
+$string['process'] = 'Processing';
+$string['processing'] = 'Processing';
+$string['completed'] = 'Completed';
+$string['failed'] = 'Failed';
+$string['unknown'] = 'Unknown';
+$string['pluginnotenabled'] = 'intihal.net plugin is disabled.';

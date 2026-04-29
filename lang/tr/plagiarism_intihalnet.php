@@ -1,0 +1,37 @@
+<?php
+
+$string['pluginname'] = 'intihal.net entegrasyonu';
+$string['enabled'] = 'Eklentiyi etkinleştir';
+$string['enabled_desc'] = 'Assignment dosyalarını otomatik olarak intihal.net servisine gönderir';
+$string['apikey'] = 'API anahtarı';
+$string['apikey_desc'] = 'intihal.net isteklerinde kullanılacak X-Api-Key değeri';
+$string['submitendpoint'] = 'Gönderim endpointi';
+$string['submitendpoint_desc'] = 'Dosyanın intihal.net servisine yükleneceği endpoint';
+$string['resultendpointbase'] = 'Sonuç endpoint tabanı';
+$string['resultendpointbase_desc'] = 'Sonuç sorgulamada kullanılacak temel URL. Genelde /api/lms/result/ ile biter';
+$string['pollbatchsize'] = 'Polling batch boyutu';
+$string['pollbatchsize_desc'] = 'Tek cron çalışmasında kontrol edilecek maksimum bekleyen kayıt sayısı';
+$string['maxattempts'] = 'Maksimum polling denemesi';
+$string['maxattempts_desc'] = 'Bu sayıyı aşan kayıtlar failed olarak işaretlenir';
+$string['filetypes'] = 'İzin verilen dosya türleri';
+$string['filetypes_desc'] = 'Virgülle ayrılmış uzantı listesi';
+$string['reports'] = 'intihal.net raporları';
+$string['viewreport'] = 'Raporu görüntüle';
+$string['status'] = 'Durum';
+$string['similarityscore'] = 'Benzerlik oranı';
+$string['submissionid'] = 'Submission ID';
+$string['filename'] = 'Dosya adı';
+$string['student'] = 'Öğrenci';
+$string['assignment'] = 'Ödev';
+$string['course'] = 'Kurs';
+$string['lastchecked'] = 'Son kontrol';
+$string['task_poll_results'] = 'intihal.net sonuçlarını sorgula';
+$string['privacy:metadata'] = 'intihal.net eklentisi benzerlik gönderim metadatasını saklar.';
+$string['nostatusrecords'] = 'intihal.net kaydı bulunamadı.';
+$string['queued'] = 'Kuyrukta';
+$string['process'] = 'İşleniyor';
+$string['processing'] = 'İşleniyor';
+$string['completed'] = 'Tamamlandı';
+$string['failed'] = 'Başarısız';
+$string['unknown'] = 'Bilinmiyor';
+$string['pluginnotenabled'] = 'intihal.net eklentisi devre dışı.';
