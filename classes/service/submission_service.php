@@ -1,13 +1,37 @@
 <?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace plagiarism_intihalnet\service;
-
-defined('MOODLE_INTERNAL') || die();
 
 use context_module;
 use plagiarism_intihalnet\api\client;
 
+/**
+ * Service for handling assignment file uploads and submitting them to intihal.net.
+ *
+ * @package   plagiarism_intihalnet
+ * @copyright 2026 Emre Dogan
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class submission_service {
+    /**
+     * Handles an assessable_uploaded event and submits eligible files to intihal.net.
+     *
+     * @param \core\event\base $event The triggered event.
+     */
     public static function handle_assign_upload(\core\event\base $event): void {
         global $DB;
 
@@ -127,7 +151,12 @@ class submission_service {
         }
     }
 
-
+    /**
+     * Normalises a raw API status string to a known internal value.
+     *
+     * @param string $status Raw status string from the API.
+     * @return string Normalised status string.
+     */
     private static function normalize_status(string $status): string {
         $status = strtolower(trim($status));
         if ($status === 'process') {
@@ -139,6 +168,12 @@ class submission_service {
         return $status;
     }
 
+    /**
+     * Resolves the student identifier from a user record.
+     *
+     * @param \stdClass $user User record with id, username, and idnumber fields.
+     * @return string Student identifier string.
+     */
     private static function resolve_student_id(\stdClass $user): string {
         if (!empty($user->idnumber)) {
             return (string)$user->idnumber;
@@ -149,12 +184,24 @@ class submission_service {
         return (string)$user->id;
     }
 
+    /**
+     * Returns the list of allowed file extensions from plugin settings.
+     *
+     * @return array Array of lowercase extension strings (without dots).
+     */
     private static function get_allowed_extensions(): array {
         $raw = (string)get_config('plagiarism_intihalnet', 'filetypes');
         $parts = array_filter(array_map('trim', explode(',', strtolower($raw))));
         return array_values(array_unique($parts));
     }
 
+    /**
+     * Checks whether a filename has an allowed extension.
+     *
+     * @param string $filename Filename to check.
+     * @param array $allowedextensions List of allowed extensions.
+     * @return bool True if the extension is allowed (or the allow-list is empty).
+     */
     private static function is_allowed_extension(string $filename, array $allowedextensions): bool {
         if (empty($allowedextensions)) {
             return true;
@@ -163,9 +210,16 @@ class submission_service {
         return in_array($ext, $allowedextensions, true);
     }
 
+    /**
+     * Copies a stored file to a temporary path and returns the path.
+     *
+     * @param \stored_file $file The stored file to copy.
+     * @return string Absolute path to the temporary file.
+     */
     private static function copy_to_temp_file(\stored_file $file): string {
         $tempdir = make_request_directory();
-        $tempfile = $tempdir . '/' . $file->get_contenthash() . '_' . preg_replace('/[^A-Za-z0-9._-]/', '_', $file->get_filename());
+        $tempfile = $tempdir . '/' . $file->get_contenthash() . '_' .
+            preg_replace('/[^A-Za-z0-9._-]/', '_', $file->get_filename());
         $file->copy_content_to($tempfile);
         return $tempfile;
     }

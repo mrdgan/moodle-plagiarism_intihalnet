@@ -1,12 +1,36 @@
 <?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace plagiarism_intihalnet\service;
 
-defined('MOODLE_INTERNAL') || die();
-
 use plagiarism_intihalnet\api\client;
 
+/**
+ * Service for polling pending plagiarism results from intihal.net.
+ *
+ * @package   plagiarism_intihalnet
+ * @copyright 2026 Emre Dogan
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class result_service {
+    /**
+     * Polls intihal.net for results on all pending submission records.
+     *
+     * @param int $limit Maximum number of records to process in one run.
+     */
     public static function poll_pending_records(int $limit = 100): void {
         global $DB;
 
@@ -55,6 +79,12 @@ class result_service {
         }
     }
 
+    /**
+     * Normalises a raw API status string to a known internal value.
+     *
+     * @param string $status Raw status string from the API.
+     * @return string Normalised status string.
+     */
     private static function normalize_status(string $status): string {
         $status = strtolower(trim($status));
         if ($status === 'process') {

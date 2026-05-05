@@ -1,22 +1,62 @@
 <?php
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 namespace plagiarism_intihalnet\api;
 
-defined('MOODLE_INTERNAL') || die();
-
 use moodle_exception;
 
+/**
+ * HTTP client for the intihal.net plagiarism API.
+ *
+ * @package   plagiarism_intihalnet
+ * @copyright 2026 Emre Dogan
+ * @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
 class client {
+    /** @var string API key used for authenticating requests. */
     private string $apikey;
+    /** @var string URL of the file submission endpoint. */
     private string $submitendpoint;
+    /** @var string Base URL used when querying result endpoints. */
     private string $resultendpointbase;
 
+    /**
+     * Constructor.
+     *
+     * @param string $apikey API key.
+     * @param string $submitendpoint Submit endpoint URL.
+     * @param string $resultendpointbase Result endpoint base URL.
+     */
     public function __construct(string $apikey, string $submitendpoint, string $resultendpointbase) {
         $this->apikey = trim($apikey);
         $this->submitendpoint = trim($submitendpoint);
         $this->resultendpointbase = rtrim(trim($resultendpointbase), '/') . '/';
     }
 
+    /**
+     * Submits a file to intihal.net for plagiarism checking.
+     *
+     * @param string $filepath Local path to the file.
+     * @param string $filename Original filename.
+     * @param string $studentid Student identifier.
+     * @param string $assignmentid Assignment identifier.
+     * @param string $courseid Course identifier.
+     * @return array Decoded JSON response from the API.
+     * @throws moodle_exception On cURL error or non-2xx HTTP response.
+     */
     public function submit_file(
         string $filepath,
         string $filename,
@@ -39,10 +79,26 @@ class client {
         return $this->execute('POST', $this->submitendpoint, $postfields);
     }
 
+    /**
+     * Retrieves the plagiarism result for a given submission.
+     *
+     * @param string $submissionid Submission identifier returned by the API.
+     * @return array Decoded JSON response from the API.
+     * @throws moodle_exception On cURL error or non-2xx HTTP response.
+     */
     public function get_result(string $submissionid): array {
         return $this->execute('GET', $this->resultendpointbase . rawurlencode($submissionid));
     }
 
+    /**
+     * Executes a cURL request and returns the decoded JSON body.
+     *
+     * @param string $method HTTP method ('GET' or 'POST').
+     * @param string $url Request URL.
+     * @param array|null $postfields POST fields for multipart/form-data requests.
+     * @return array Decoded JSON response.
+     * @throws moodle_exception On cURL error, non-2xx HTTP status, or invalid JSON.
+     */
     private function execute(string $method, string $url, ?array $postfields = null): array {
         $ch = curl_init();
         $options = [
